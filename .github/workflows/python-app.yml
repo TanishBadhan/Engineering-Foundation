@@ -31,8 +31,8 @@ jobs:
 
       - name: Lint Python files
         run: |
-          uv run flake8 . \
-            --exclude=.venv,venv,.git \
+          uv run --project FastAPI/project flake8 . \
+            --exclude=FastAPI/project/.venv,.venv,venv,.git \
             --count \
             --select=E9,F63,F7,F82 \
             --show-source \
