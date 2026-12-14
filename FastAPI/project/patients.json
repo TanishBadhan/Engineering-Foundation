@@ -10,14 +10,15 @@
         "verdict": "Obese"
     },
     "P002": {
-        "name": "Ravi Mehta",
-        "city": "Mumbai",
+        "name": "Rahul Sharma",
+        "city": "Mohali",
         "age": 35,
         "gender": "male",
         "height": 1.75,
-        "weight": 85.0,
+        "weight": 80.0,
         "bmi": 27.76,
-        "verdict": "Overweight"
+        "verdict": "Overweight",
+        "id": "P002"
     },
     "P003": {
         "name": "Sneha Kulkarni",
@@ -61,13 +62,14 @@
     },
     "P007": {
         "name": "Aman Singh",
-        "city": "Chandigarh",
+        "city": "Manipur",
         "age": 32,
         "gender": "male",
         "height": 1.72,
-        "weight": 68.0,
+        "weight": 67.0,
         "bmi": 22.99,
-        "verdict": "Normal"
+        "verdict": "Normal",
+        "id": "P007"
     },
     "P008": {
         "name": "Kavya Iyer",
@@ -989,16 +991,6 @@
         "bmi": 26.15,
         "verdict": "Overweight"
     },
-    "P100": {
-        "name": "Nandini Sharma",
-        "city": "Delhi",
-        "age": 46,
-        "gender": "female",
-        "height": 1.62,
-        "weight": 65.0,
-        "bmi": 24.77,
-        "verdict": "Normal"
-    },
     "P101": {
         "name": "Tanish",
         "city": "Chandigarh",
@@ -1018,25 +1010,5 @@
         "weight": 72.0,
         "bmi": 25.82,
         "verdict": "overweight"
-    },
-    "P103": {
-        "name": "John Doe",
-        "city": "Chandigarh",
-        "age": 1,
-        "gender": "Male",
-        "height": 1.0,
-        "weight": 1.0,
-        "bmi": 1.0,
-        "verdict": "Underweight"
-    },
-    "P104": {
-        "name": "John Doe",
-        "city": "Chandigarh",
-        "age": 1,
-        "gender": "Male",
-        "height": 1.0,
-        "weight": 1.0,
-        "bmi": 1.0,
-        "verdict": "Underweight"
     }
 }

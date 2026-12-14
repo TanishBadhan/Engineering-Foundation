@@ -2,13 +2,13 @@ from fastapi import FastAPI, Path, Query, HTTPException
 import json
 from pydantic import BaseModel, Field, computed_field
 from fastapi.responses import JSONResponse
-from typing import Annotated, Literal
-from pathlib import Path as FilePath
+from typing import Annotated, Literal, Optional
+from pathlib import Path as FilePath         
 
 DATA_FILE = FilePath(__file__).resolve().parent / "patients.json"
 app = FastAPI()
 
-GenderType = Literal["Male", "Female", "Others"]
+GenderType = Literal["male", "female", "others"]
 
 class Patient(BaseModel):
     
@@ -41,18 +41,24 @@ class Patient(BaseModel):
         else:
             return"Obese"
             
+class Patient_Update(BaseModel):
+        name : Annotated[Optional[str], Field(default=None, max_length=50)]
+        city :  Annotated[Optional[str], Field(default=None, max_length=50)]
+        age :  Annotated[Optional[int], Field(default=None, gt=0, lt=120)]
+        height :  Annotated[Optional[float], Field(default=None, gt=0)]
+        weight :  Annotated[Optional[float], Field(default=None, gt=0)]
         
 def load_data():
     print("reading_from:", DATA_FILE)
-    with open("patients.json", "r") as file:
+    with open(DATA_FILE, "r") as file:
         data = json.load(file)
         
     return data 
 
 def save_data(data):
     print("SAVING TO:", DATA_FILE) 
-    with open("patients.json","w") as f:
-        json.dump(data, f,indent=4)
+    with open(DATA_FILE, "w") as f:
+        json.dump(data, f, indent=4)
         
 @app.get("/")
 def home():
@@ -113,3 +119,48 @@ def create_patient(patient:Patient): # the user will send all the details of the
     save_data(data)
     
     return JSONResponse(status_code=201, content={"message":"Patient Created Successfully"})
+
+@app.put("/edit/{patient_id}")
+def update_patient(patient_id: str, patient_update: Patient_Update):
+    
+    data = load_data()
+    
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    
+    existing_patient_info = data[patient_id]
+    
+    
+    updated_patient_info = patient_update.model_dump(exclude_unset=True) # <exclude_unset=True> to get the values which the client has send to update
+    
+    for key, value in updated_patient_info.items():
+        existing_patient_info[key] = value # the key and value given by the client is extracted and then the same key is found in the existing data of the patient and then the values are updated. 
+        
+    # existing_patient_info -> pydantic object -> updated bmi + verdict 
+    existing_patient_info["id"] = patient_id 
+    patient_pydantic_object = Patient(**existing_patient_info) # directly a pydantic object cant be created from exisiting_patient_info because the id is not present so in the exitinf patient info we set the id and then we can make the pydantic object 
+    # -> pydantic object -> dict
+    
+    updated_patient_info = patient_pydantic_object.model_dump(exclude ={"id"})
+     
+    data[patient_id] = updated_patient_info
+      
+    # save data 
+    save_data(data)
+    
+    return JSONResponse(status_code=202, content= "The data has been updated")
+
+@app.delete("/delete/{patient_id}")
+def delete_patient(patient_id : str):
+    
+    # load data 
+     data = load_data()
+     
+     if patient_id not in data:
+         raise HTTPException(status_code = 404 , detail = "Patient id not found")
+     
+     del data[patient_id]
+     
+     save_data(data)
+     
+     return JSONResponse(status_code=200, content="Patient has been deleted successfully" )
