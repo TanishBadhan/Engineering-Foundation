@@ -56,7 +56,8 @@ def load_data():
     return data 
 
 def save_data(data):
-    print("SAVING TO:", DATA_FILE) 
+    print(f"Saving {len(data)} patients to: {DATA_FILE}")
+
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=4)
         
