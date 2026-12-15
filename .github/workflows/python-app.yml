@@ -39,5 +39,5 @@ jobs:
             --statistics
 
       - name: Run tests
-        working-directory: FastAPI/project
+        working-directory: FastAPI/pydantic
         run: uv run pytest
