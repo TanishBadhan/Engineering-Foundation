@@ -13,7 +13,7 @@ def test_hostname_without_dot_is_valid():
     assert url.host == "githubcom"
 
 
-def test_url_without_scheme_is_invalid():
+def test_url_without_scheme_is_invalid(): # scheme here is : HTTPS, HTTP or other valid  sources 
     with pytest.raises(ValidationError):
         AnyUrl("githubcom/TanishBadhan")
 

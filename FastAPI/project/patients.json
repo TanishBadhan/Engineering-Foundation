@@ -10,15 +10,14 @@
         "verdict": "Obese"
     },
     "P002": {
-        "name": "Rahul Sharma",
-        "city": "Mohali",
+        "name": "Ravi Mehta",
+        "city": "Mumbai",
         "age": 35,
         "gender": "male",
         "height": 1.75,
-        "weight": 80.0,
+        "weight": 85.0,
         "bmi": 27.76,
-        "verdict": "Overweight",
-        "id": "P002"
+        "verdict": "Overweight"
     },
     "P003": {
         "name": "Sneha Kulkarni",
@@ -62,14 +61,13 @@
     },
     "P007": {
         "name": "Aman Singh",
-        "city": "Manipur",
+        "city": "Chandigarh",
         "age": 32,
         "gender": "male",
         "height": 1.72,
-        "weight": 67.0,
+        "weight": 68.0,
         "bmi": 22.99,
-        "verdict": "Normal",
-        "id": "P007"
+        "verdict": "Normal"
     },
     "P008": {
         "name": "Kavya Iyer",
@@ -991,24 +989,24 @@
         "bmi": 26.15,
         "verdict": "Overweight"
     },
-    "P101": {
-        "name": "Tanish",
-        "city": "Chandigarh",
-        "age": 20,
-        "gender": "Male",
-        "height": 1.67,
-        "weight": 72.0,
-        "bmi": 25.82,
-        "verdict": "overweight"
+    "P100": {
+        "name": "Nandini Sharma",
+        "city": "Delhi",
+        "age": 46,
+        "gender": "female",
+        "height": 1.62,
+        "weight": 65.0,
+        "bmi": 24.77,
+        "verdict": "Normal"
     },
-    "P102": {
-        "name": "Tanish",
-        "city": "Chandigarh",
-        "age": 20,
-        "gender": "Male",
-        "height": 1.67,
-        "weight": 72.0,
-        "bmi": 25.82,
+    "P103": {
+        "name": "Mayank Yadav",
+        "city": "Ludhiana",
+        "age": 23,
+        "gender": "male",
+        "height": 1.72,
+        "weight": 87.0,
+        "bmi": 29.41,
         "verdict": "overweight"
     }
 }
